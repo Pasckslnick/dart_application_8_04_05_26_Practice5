@@ -2,22 +2,20 @@ import 'package:sqlite3/sqlite3.dart';
 import 'package:path/path.dart' as p;
 import 'dart:io';
 
-
 class SalonDatabase {
   final Database _db;
 
   Database get db => _db;
 
-  SalonDatabase(String dbPath):_db = sqlite3.open(dbPath) {
+  SalonDatabase(String dbPath) : _db = sqlite3.open(dbPath) {
+    _db.execute('PRAGMA foreign_keys = ON;');
     _createTables();
   }
-
 
   factory SalonDatabase.inApp() {
     final path = p.join(Directory.current.path, 'salon_database.db');
     return SalonDatabase(path);
   }
-
 
   void _createTables() {
     _db.execute('''
@@ -84,11 +82,7 @@ class SalonDatabase {
     ''');
   }
 
-
-
-
   void close() {
-    _db.dispose();
+    _db.close();
   }
-
 }

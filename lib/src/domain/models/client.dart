@@ -1,9 +1,5 @@
 import 'identity.dart';
 
-
-
-
-
 class Client implements Identity {
   @override
   final String id;
@@ -37,5 +33,5 @@ class Client implements Identity {
   }
 
   @override
-  String toString() => '$name $surname - ($phoneNumber)';
+  String toString() => '[$id] $name $surname - $phoneNumber';
 }

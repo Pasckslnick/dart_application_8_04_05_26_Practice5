@@ -39,12 +39,12 @@ class Car implements Identity {
       model: map['model'] as String,
       licensePlate: map['license_plate'] as String,
       year: map['year'] as int,
-      price: _asDouble(map['price']) as double,
+      price: _asDouble(map['price']),
       available: (map['available'] as int) == 1,
     );
   }
 
-  static double _asDouble(value) {
+  static double _asDouble(dynamic value) {
     if (value is double) {
       return value;
     } else if (value is int) {
@@ -56,5 +56,6 @@ class Car implements Identity {
   }
 
   @override
-  String toString() => '$brand $model ($year) - \$${price.toStringAsFixed(2)}';
+  String toString() =>
+      '[$id] $brand $model ($year) - \$${price.toStringAsFixed(2)}';
 }

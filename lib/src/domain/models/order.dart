@@ -44,11 +44,11 @@ class Order implements Identity {
       orderDate: DateTime.parse(map['order_date'] as String),
       deliveryDate: DateTime.parse(map['delivery_date'] as String),
       status: map['status'] as String,
-      totalPrice: _asDouble(map['total_price']) as double,
+      totalPrice: _asDouble(map['total_price']),
     );
   }
 
-  static double _asDouble(value) {
+  static double _asDouble(dynamic value) {
     if (value is double) {
       return value;
     } else if (value is int) {
@@ -60,5 +60,6 @@ class Order implements Identity {
   }
 
   @override
-  String toString() => 'Order $id - Client: $clientId, Car: $carId, Status: $status';
+  String toString() =>
+      '[$id] Client: $clientId, Car: $carId, Manager: $managerId, Status: $status';
 }

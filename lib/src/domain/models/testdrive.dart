@@ -45,5 +45,6 @@ class TestDrive implements Identity {
   }
 
   @override
-  String toString() => 'TestDrive $id - Client: $clientId, Car: $carId, Status: $status';
+  String toString() =>
+      '[$id] Client: $clientId, Car: $carId, Manager: $managerId, Status: $status';
 }

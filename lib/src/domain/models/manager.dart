@@ -41,5 +41,5 @@ class Manager implements Identity {
   }
 
   @override
-  String toString() => '$name $surname ($email)';
+  String toString() => '[$id] $name $surname ($email)';
 }
