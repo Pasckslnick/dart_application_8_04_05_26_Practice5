@@ -1,4 +1,4 @@
-import 'Indentity.dart';
+import 'identity.dart';
 
 
 
@@ -37,8 +37,5 @@ class Client implements Identity {
   }
 
   @override
-  String get ToString => '$name $surname - ($phoneNumber)';
-
-
-
+  String toString() => '$name $surname - ($phoneNumber)';
 }
