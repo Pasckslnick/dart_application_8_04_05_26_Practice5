@@ -2,21 +2,7 @@ import 'dart:io';
 
 import 'package:sqlite3/sqlite3.dart';
 
-import '../data/database.dart';
-import '../data/repo/cars_repo.dart';
-import '../data/repo/clients_repo.dart';
-import '../data/repo/managers_repo.dart';
-import '../data/repo/orders_repo.dart';
-import '../data/repo/testdrives_repo.dart';
-import '../domain/models/car.dart';
-import '../domain/models/client.dart';
-import '../domain/models/identity.dart';
-import '../domain/models/manager.dart';
-import '../domain/models/order.dart';
-import '../domain/models/testdrive.dart';
-import '../domain/validators/number_validators.dart';
-import '../domain/validators/text_validators.dart';
-import 'input_helper.dart';
+import 'package:dart_application_8_04_05_26/dart_application_8_04_05_26.dart';
 
 class Menu {
   static const _orderStatuses = ['pending', 'completed', 'cancelled'];
